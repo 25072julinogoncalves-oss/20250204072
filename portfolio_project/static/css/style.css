@@ -1,0 +1,13 @@
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", system-ui, sans-serif; }
+.navbar { background: rgba(15, 23, 42, .95); }
+.hero { min-height: 100vh; background: linear-gradient(135deg, #0f172a, #1e3a8a); padding-top: 70px; }
+.avatar { width: 170px; height: 170px; object-fit: cover; border-radius: 50%; border: 5px solid #0dcaf0; }
+section { scroll-margin-top: 60px; }
+.section-title { font-weight: 700; margin-bottom: 2rem; position: relative; padding-bottom: .6rem; }
+.section-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 60px; height: 4px; background: #0d6efd; border-radius: 2px; }
+.project-card { transition: transform .2s; }
+.project-card:hover { transform: translateY(-6px); }
+.project-card img { height: 190px; object-fit: cover; }
+.progress { height: 12px; }
+.footer { background: #0f172a; }

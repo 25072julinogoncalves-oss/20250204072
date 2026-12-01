@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile.full_name }} | Portofóliu{% endblock %}
+
+{% block content %}
+
+<!-- HOME -->
+<section id="home" class="hero d-flex align-items-center">
+    <div class="container text-center text-white">
+        {% if profile.photo %}
+            <img src="{{ profile.photo.url }}" class="rounded-circle mb-4 profile-photo" alt="Foto">
+        {% endif %}
+        <h1 class="display-4 fw-bold">{{ profile.full_name }}</h1>
+        <h4 class="text-info">{{ profile.title }}</h4>
+        <p class="lead mx-auto" style="max-width:600px">{{ profile.short_intro }}</p>
+        <a href="#contact" class="btn btn-primary btn-lg">Contact Me</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="row">
+            <div class="col-md-7">
+                {{ profile.biography|linebreaks }}
+            </div>
+            <div class="col-md-5">
+                <ul class="list-group">
+                    {% if profile.birth_date %}
+                    <li class="list-group-item"><strong>Data Moris:</strong> {{ profile.birth_date|date:"d/m/Y" }}</li>
+                    {% endif %}
+                    <li class="list-group-item"><strong>Fatin:</strong> {{ profile.address }}</li>
+                    <li class="list-group-item"><strong>Email:</strong> {{ profile.email }}</li>
+                    <li class="list-group-item"><strong>Telefone:</strong> {{ profile.phone }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="row">
+            {% for e in educations %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ e.institution }}</h5>
+                        <p class="mb-1 text-muted">{{ e.level }}</p>
+                        <span class="badge bg-primary">{{ e.start_year }} - {{ e.end_year|default:"Agora" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>Seidauk iha dadus edukasaun.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-5">
+    <div class="container">
+        <h2 class="section-title">Skills</h2>
+        {% for s in skills %}
+        <div class="mb-3">
+            <div class="d-flex justify-content-between">
+                <span>{{ s.name }}</span><span>{{ s.level }}%</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" style="width: {{ s.level }}%"></div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Seidauk iha skill.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="row">
+            {% for p in projects %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if p.image %}
+                    <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ p.name }}</h5>
+                        <p class="card-text">{{ p.description|truncatewords:25 }}</p>
+                        {% for t in p.tech_list %}
+                            <span class="badge bg-secondary">{{ t }}</span>
+                        {% endfor %}
+                    </div>
+                    {% if p.link %}
+                    <div class="card-footer bg-white">
+                        <a href="{{ p.link }}" target="_blank" class="btn btn-sm btn-outline-primary">Hare Projetu</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>Seidauk iha projetu.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+{% if experiences %}
+<section id="experience" class="py-5">
+    <div class="container">
+        <h2 class="section-title">Experience</h2>
+        {% for x in experiences %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>{{ x.position }} <small class="text-muted">@ {{ x.company }}</small></h5>
+                <span class="badge bg-info text-dark">
+                    {{ x.start_date|date:"M Y" }} - {% if x.end_date %}{{ x.end_date|date:"M Y" }}{% else %}Agora{% endif %}
+                </span>
+                <p class="mt-2 mb-0">{{ x.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- CONTACT -->
+<section id="contact" class="py-5 bg-light">
+    <div class="container" style="max-width:700px">
+        <h2 class="section-title">Contact</h2>
+
+        {% if messages %}
+            {% for m in messages %}
+            <div class="alert alert-success">{{ m }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="#contact">
+            {% csrf_token %}
+            <div class="mb-3">{{ form.name }}</div>
+            <div class="mb-3">{{ form.email }}</div>
+            <div class="mb-3">{{ form.subject }}</div>
+            <div class="mb-3">{{ form.message }}</div>
+            <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
